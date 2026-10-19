@@ -5,6 +5,7 @@ namespace App\Actions\Fortify;
 use App\Core\Models\User;
 use App\Core\Services\FamilyProvisioner;
 use App\Core\Services\InvitationService;
+use App\Core\Services\RegistrationGuard;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -19,6 +20,7 @@ class CreateNewUser implements CreatesNewUsers
     public function __construct(
         protected FamilyProvisioner $provisioner,
         protected InvitationService $invitations,
+        protected RegistrationGuard $guard,
     ) {}
 
     /**
@@ -32,12 +34,21 @@ class CreateNewUser implements CreatesNewUsers
      * - Mit gueltiger Einladung tritt er stattdessen der einladenden Familie
      *   bei (A-07, Variante "neues Konto").
      *
+     * Vor beidem steht der Schutz gegen Bots (RegistrationGuard). Ist die
+     * Registrierung geschlossen, bleibt nur der zweite Weg. Das neue Konto
+     * ist vorlaeufig, bis die E-Mail-Adresse bestaetigt ist -- unbestaetigt
+     * raeumt es ProvisionalAccountPurger nach einer Woche wieder ab.
+     *
      * @param  array<string, string>  $input
      *
      * @throws ValidationException
      */
     public function create(array $input): User
     {
+        // Die Anfrage frisch holen, nicht per Konstruktor: Fortify haelt diese
+        // Klasse als Singleton, eine dort gemerkte Anfrage waere die erste.
+        $this->guard->check($input, filled($input['einladung'] ?? null), request()->ip());
+
         Validator::make($input, [
             'name' => ['required', 'string', 'max:120'],
             'email' => [
@@ -62,12 +73,13 @@ class CreateNewUser implements CreatesNewUsers
             ]);
         }
 
-        return DB::transaction(function () use ($input, $einladung) {
-            $user = User::create([
+        $user = DB::transaction(function () use ($input, $einladung) {
+            $user = new User([
                 'name' => $input['name'],
                 'email' => $input['email'],
                 'password' => Hash::make($input['password']),
             ]);
+            $user->forceFill(['is_provisional' => true])->save();
 
             if ($einladung) {
                 $this->invitations->redeem($einladung, $user);
@@ -77,5 +89,9 @@ class CreateNewUser implements CreatesNewUsers
 
             return $user->refresh();
         });
+
+        $this->guard->countRegistration(request()->ip());
+
+        return $user;
     }
 }

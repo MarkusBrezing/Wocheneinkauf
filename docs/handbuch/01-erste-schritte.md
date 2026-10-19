@@ -20,6 +20,10 @@ Alles davon können Sie ändern. Nichts davon müssen Sie ändern, um loszulegen
 
 Ohne bestätigte E-Mail-Adresse bleibt die Anwendung verschlossen. Das ist Absicht: An der Adresse hängt später das Zurücksetzen des Passworts.
 
+> **Eine Woche Zeit.** Ein Konto, dessen Adresse nach sieben Tagen noch nicht bestätigt ist, entfernt die Anwendung samt der neu angelegten Familie — so räumt sie hinter Bots auf, die sich massenhaft registrieren. Wer die Mail verpasst hat, registriert sich danach einfach neu. Wer seine Adresse später unter *Konto* ändert, ist davon nicht betroffen.
+
+> **Kein „Konto anlegen" auf der Startseite?** Dann ist die Registrierung auf dieser Installation geschlossen, und neue Konten entstehen nur über eine Einladung (siehe unten). Wer eingeladen wurde, legt sein Konto über den Link aus der Einladungsmail an.
+
 > **Passwort vergessen?** Auf der Anmeldeseite **Passwort vergessen** wählen. Sie bekommen einen Link, der eine Stunde gilt.
 
 ## Weitere Familienmitglieder einladen

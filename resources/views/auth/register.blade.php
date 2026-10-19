@@ -22,6 +22,19 @@
             <input type="hidden" name="einladung" value="{{ $token }}">
         @endif
 
+        {{-- Schutz gegen Bots (RegistrationGuard): wann das Formular
+             ausgeliefert wurde, verschlüsselt -- und ein Feld, das nur Bots
+             ausfüllen. Verschoben statt display:none, weil manche Bots
+             unsichtbare Felder auslassen; aria-hidden und tabindex halten es
+             von Bildschirmlesern und der Tab-Taste fern. --}}
+        @inject('registrierungsschutz', 'App\Core\Services\RegistrationGuard')
+        <input type="hidden" name="{{ $registrierungsschutz::TIMESTAMP }}" value="{{ $registrierungsschutz->timestampToken() }}">
+        <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
+            <label for="{{ $registrierungsschutz::HONEYPOT }}">Bitte leer lassen</label>
+            <input id="{{ $registrierungsschutz::HONEYPOT }}" name="{{ $registrierungsschutz::HONEYPOT }}"
+                   type="text" value="" tabindex="-1" autocomplete="off">
+        </div>
+
         <label for="name">Name</label>
         <input id="name" name="name" type="text" value="{{ old('name') }}" required autofocus autocomplete="name">
 

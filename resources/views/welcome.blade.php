@@ -10,7 +10,13 @@
     </p>
 
     <p>
-        <a class="knopf" href="{{ route('register') }}">Konto anlegen</a>
-        <a class="knopf knopf-schlicht" href="{{ route('login') }}">Anmelden</a>
+        {{-- Geschlossen führt der Weg nur über eine Einladung -- ein Knopf
+             "Konto anlegen", der zu einem Hinweis führt, wäre eine Sackgasse. --}}
+        @if (config('registrierung.offen', true))
+            <a class="knopf" href="{{ route('register') }}">Konto anlegen</a>
+            <a class="knopf knopf-schlicht" href="{{ route('login') }}">Anmelden</a>
+        @else
+            <a class="knopf" href="{{ route('login') }}">Anmelden</a>
+        @endif
     </p>
 @endsection

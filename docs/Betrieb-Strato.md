@@ -78,6 +78,10 @@ DB_PASSWORD=<Passwort>
 SESSION_DRIVER=database
 CACHE_STORE=database
 QUEUE_CONNECTION=database
+
+# Nur die eigene Familie? Dann nach dem ersten Konto auf false -- neue
+# Konten entstehen danach nur noch über eine Einladung.
+REGISTRIERUNG_OFFEN=true
 ```
 
 Dann den Anwendungsschlüssel erzeugen — ohne ihn lassen sich Sitzungen nicht verschlüsseln:

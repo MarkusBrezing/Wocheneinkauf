@@ -117,11 +117,23 @@ MAIL_FROM_ADDRESS=post@ihre-domain.de
 
 SESSION_SECURE_COOKIE=true         # nur mit HTTPS, siehe Fallstricke
 
+REGISTRIERUNG_OFFEN=true           # false: neue Konten nur per Einladung
+
 IMPRESSUM_NAME=…                   # Pflicht bei öffentlichem Betrieb
 IMPRESSUM_STRASSE=…
 IMPRESSUM_ORT=…
 IMPRESSUM_EMAIL=…
 ```
+
+**Wer darf ein Konto anlegen?** Eine öffentlich erreichbare Registrierung
+finden Bots innerhalb von Tagen. Die Anwendung wehrt sich selbst — mit einem
+unsichtbaren Feld, einer Mindestzeit fürs Ausfüllen, höchstens drei neuen
+Konten je Stunde und IP-Adresse, und unbestätigte Konten verschwinden nach
+einer Woche samt ihrer Familie. Nutzt nur die eigene Familie die Installation,
+ist `REGISTRIERUNG_OFFEN=false` trotzdem die bessere Wahl: Dann entstehen neue
+Konten nur noch über eine Einladung, und auf der Startseite steht kein „Konto
+anlegen" mehr. Das erste Konto legt man vorher an, solange die Registrierung
+noch offen ist.
 
 ### 4 · Schema
 

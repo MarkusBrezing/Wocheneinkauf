@@ -1,6 +1,6 @@
 # Wocheneinkauf · Datenbankdokumentation
 
-**Stand:** 13.08.2026 · **Schema:** `wocheneinkauf` · **35 Tabellen**
+**Stand:** 19.10.2026 · **Schema:** `wocheneinkauf` · **35 Tabellen**
 
 > Struktur, Typen, Schlüssel und Indizes dieses Dokuments sind aus `information_schema` erzeugt und können deshalb nicht von der laufenden Datenbank abweichen. Die Erläuterungen sind von Hand geschrieben.
 
@@ -138,6 +138,7 @@ Konten. Ein Konto kann mehreren Familien angehören -- Patchwork ist der Normalf
 | `name` | `varchar(120)` | — | — |  |
 | `email` | `varchar(190)` | — | — |  |
 | `email_verified_at` | `timestamp` | ja | `NULL` | Ohne Bestätigung ist keine Seite erreichbar. |
+| `is_provisional` | `tinyint(1)` | — | `0` | Registriert, aber noch nie bestätigt. Setzt nur die Registrierung, die erste Bestätigung nimmt es weg. Nach sieben Tagen räumt die Anwendung solche Konten samt ihrer Familie ab -- fast immer Bots. Eine geänderte, noch unbestätigte Adresse macht ein Konto nicht vorläufig. |
 | `password` | `varchar(255)` | — | — | Nur der Hash (bcrypt). Das Klartextpasswort existiert an keiner Stelle des Systems. |
 | `remember_token` | `varchar(100)` | ja | `NULL` |  |
 | `current_family_id` | `bigint(20) unsigned` | ja | `NULL` | In welcher Familie der Nutzer gerade arbeitet. Der Global Scope liest genau diesen Wert; ohne ihn sieht die Anwendung nichts. |
@@ -147,7 +148,7 @@ Konten. Ein Konto kann mehreren Familien angehören -- Patchwork ist der Normalf
 | `updated_at` | `timestamp` | ja | `NULL` |  |
 | `deleted_at` | `timestamp` | ja | `NULL` |  |
 
-*Schlüssel und Indizes:* **Primärschlüssel** (`id`) · **Index** (`current_family_id`) · **UNIQUE** (`email`) · **UNIQUE** (`public_id`)
+*Schlüssel und Indizes:* **Primärschlüssel** (`id`) · **Index** (`current_family_id`) · **UNIQUE** (`email`) · **Index** (`is_provisional`, `created_at`) · **UNIQUE** (`public_id`)
 
 *Fremdschlüssel:* (`current_family_id`) → `families`  beim Löschen: set null
 
@@ -419,6 +420,7 @@ Die Einträge der Liste -- das Herzstück der Anwendung.
 | `note` | `varchar(160)` | ja | `NULL` |  |
 | `product_group_id` | `bigint(20) unsigned` | ja | `NULL` |  |
 | `is_checked` | `tinyint(1)` | — | `0` |  |
+| `is_offer` | `tinyint(1)` | — | `0` |  |
 | `checked_by` | `bigint(20) unsigned` | ja | `NULL` |  |
 | `checked_at` | `timestamp` | ja | `NULL` |  |
 | `source` | `enum('manual','recipe','pantry','standing','mealplan','template')` | — | `'manual'` | Woher der Eintrag kommt: von Hand, aus einem Rezept, aus dem Vorrat, aus einer Vorlage oder aus dem Wochenplan. |
@@ -810,9 +812,9 @@ Welche Schemaänderungen gelaufen sind. Der Health-Check liest sie, um ein halb 
 | Kennzahl | Wert |
 |---|---:|
 | Tabellen | 35 |
-| Spalten | 286 |
+| Spalten | 288 |
 | Fremdschlüssel | 54 |
-| Schlüssel und Indizes | 127 |
+| Schlüssel und Indizes | 128 |
 | Generierte Spalten | 1 |
 
 ### 4.2 Dokument neu erzeugen

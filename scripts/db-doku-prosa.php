@@ -60,6 +60,7 @@ return [
                 'current_family_id' => 'In welcher Familie der Nutzer gerade arbeitet. Der Global Scope liest genau diesen Wert; ohne ihn sieht die Anwendung nichts.',
                 'password' => 'Nur der Hash (bcrypt). Das Klartextpasswort existiert an keiner Stelle des Systems.',
                 'email_verified_at' => 'Ohne Bestätigung ist keine Seite erreichbar.',
+                'is_provisional' => 'Registriert, aber noch nie bestätigt. Setzt nur die Registrierung, die erste Bestätigung nimmt es weg. Nach sieben Tagen räumt die Anwendung solche Konten samt ihrer Familie ab -- fast immer Bots. Eine geänderte, noch unbestätigte Adresse macht ein Konto nicht vorläufig.',
             ],
             'besonderheiten' => [
                 '`email` ist global eindeutig, nicht je Familie -- ein Mensch, ein Konto.',

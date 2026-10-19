@@ -18,6 +18,57 @@ Jede Version ist ein Git-Tag (`v1.1.0`) und ein Release auf GitHub.
 
 ---
 
+## 1.2.0 · 19.10.2026
+
+### Beim Aktualisieren
+
+- **Eine Migration:** `php artisan migrate --force`. Sie ergänzt die Spalte
+  `is_provisional` in `users`; alle vorhandenen Konten bekommen `false`.
+- **Neue Einstellung `REGISTRIERUNG_OFFEN`** in der `.env`, Vorgabe `true` —
+  ohne Eintrag bleibt alles, wie es war. Nutzt nur die eigene Familie die
+  Installation: `REGISTRIERUNG_OFFEN=false`, dann `php artisan config:cache`.
+- `config:cache` wie bei jedem Update: Es gibt eine neue
+  Konfigurationsdatei (`config/registrierung.php`). Fehlt der Lauf, gelten die
+  Vorgaben — offene Registrierung —, und `REGISTRIERUNG_OFFEN=false` wirkt
+  erst nach dem Lauf.
+- `docs/handbuch/` hat sich geändert.
+- **Reste früherer Bot-Anmeldungen räumt das Update nicht ab.** Die
+  Automatik greift nur bei Konten, die nach dem Update entstehen. Wer schon
+  Bots hatte: Familien ohne Mitglied zeigt
+
+  ```sql
+  SELECT f.id, f.name, f.created_at FROM families f
+  LEFT JOIN family_user fu ON fu.family_id = f.id
+  WHERE fu.family_id IS NULL;
+  ```
+
+  Stehen dort nur Bot-Familien, entfernt sie dieselbe Abfrage mit
+  `DELETE f FROM families f` statt `SELECT …` — Warengruppen, Regeln und
+  Markt folgen über die Fremdschlüssel. Noch vorhandene unbestätigte Konten
+  zeigt `SELECT id, email, created_at FROM users WHERE email_verified_at IS NULL;`
+  — Vorsicht, dazu gehören auch echte Konten, die gerade ihre Adresse geändert
+  haben.
+
+### Neu
+
+- **Schutz der Registrierung gegen Bots**, ohne fremde Dienste — kein
+  reCAPTCHA, kein Einwilligungsbanner:
+  - ein unsichtbares Feld, das nur Bots ausfüllen,
+  - eine Mindestzeit fürs Ausfüllen, verschlüsselt im Formular,
+  - höchstens drei neue Konten je Stunde und IP-Adresse; Fehlversuche zählen
+    nicht.
+- **Registrierung schließen:** Mit `REGISTRIERUNG_OFFEN=false` entstehen neue
+  Konten nur noch über eine Einladung. Startseite und Anmeldung zeigen dann
+  kein „Konto anlegen" mehr, `/register` einen Hinweis statt des Formulars.
+- **Unbestätigte Konten verschwinden nach sieben Tagen**, samt der Familie,
+  die bei der Registrierung entstanden ist. Wer über eine Einladung kam,
+  nimmt die Familie nicht mit. Wer seine Adresse ändert und die neue noch
+  nicht bestätigt hat, ist nicht betroffen. Aufgeräumt wird bei jeder
+  Registrierung und Anmeldung — einen Cron braucht es nicht.
+- Datenschutzerklärung, Abschnitt Speicherdauer, nennt die Löschfrist.
+
+---
+
 ## 1.1.0 · 17.10.2026
 
 ### Beim Aktualisieren

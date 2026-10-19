@@ -52,7 +52,7 @@ class AccountPrivacyTest extends TestCase
             'email' => $adresse,
             'password' => 'ein-sicheres-passwort',
             'password_confirmation' => 'ein-sicheres-passwort',
-        ])->assertSessionHasNoErrors();
+        ] + $this->registrierungsschutz())->assertSessionHasNoErrors();
     }
 
     public function test_kontoloeschung_verlangt_das_passwort(): void

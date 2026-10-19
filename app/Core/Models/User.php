@@ -30,6 +30,7 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return [
             'email_verified_at' => 'datetime',
+            'is_provisional' => 'boolean',
             'last_login_at' => 'datetime',
             'password' => 'hashed',
         ];

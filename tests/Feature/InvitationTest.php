@@ -77,7 +77,7 @@ class InvitationTest extends TestCase
             'password' => 'ein-sicheres-passwort',
             'password_confirmation' => 'ein-sicheres-passwort',
             'einladung' => $token,
-        ])->assertRedirect();
+        ] + $this->registrierungsschutz())->assertRedirect();
 
         $neu = User::where('email', 'neu@example.test')->firstOrFail();
 

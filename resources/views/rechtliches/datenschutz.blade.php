@@ -78,7 +78,9 @@
 
     <h2>7 · Speicherdauer</h2>
     <p>
-        Kontodaten werden gespeichert, solange das Konto besteht. Server-Protokolle werden nach
+        Kontodaten werden gespeichert, solange das Konto besteht. Ein Konto, dessen E-Mail-Adresse
+        nach der Registrierung nicht innerhalb von {{ config('registrierung.vorlaeufig_tage', 7) }} Tagen
+        bestätigt wurde, wird samt seiner Daten gelöscht. Server-Protokolle werden nach
         spätestens 14 Tagen gelöscht. Gelöschte Listen und Artikel bleiben für eine Übergangszeit
         wiederherstellbar (Papierkorb) und werden anschließend endgültig entfernt.
     </p>

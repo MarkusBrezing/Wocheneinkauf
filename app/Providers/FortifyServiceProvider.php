@@ -8,8 +8,12 @@ use App\Actions\Fortify\UpdateUserPassword;
 use App\Actions\Fortify\UpdateUserProfileInformation;
 use App\Core\Actions\EnsureAccountIsNotLockedOut;
 use App\Core\Listeners\RecordLoginAttempt;
+use App\Core\Services\ProvisionalAccountPurger;
+use App\Core\Services\RegistrationGuard;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Events\Registered;
+use Illuminate\Auth\Events\Verified;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
@@ -49,6 +53,12 @@ class FortifyServiceProvider extends ServiceProvider
         // automatisch gefunden -- die Erkennung durchsucht nur app/Listeners.
         Event::listen(Failed::class, [RecordLoginAttempt::class, 'handleFailed']);
         Event::listen(Login::class, [RecordLoginAttempt::class, 'handleLogin']);
+
+        // Vorläufige Konten (A-01): Die erste Bestätigung macht sie endgültig.
+        // Aufgeräumt wird bei jeder Registrierung und Anmeldung -- einen Cron
+        // gibt es nicht.
+        Event::listen(Verified::class, fn (Verified $event) => app(ProvisionalAccountPurger::class)->confirm($event->user));
+        Event::listen([Registered::class, Login::class], fn () => app(ProvisionalAccountPurger::class)->purge());
     }
 
     /**
@@ -59,7 +69,12 @@ class FortifyServiceProvider extends ServiceProvider
     protected function registerViews(): void
     {
         Fortify::loginView(fn () => view('auth.login'));
-        Fortify::registerView(fn () => view('auth.register'));
+        // Geschlossen zeigt /register einen Hinweis statt des Formulars. Der
+        // Weg über eine Einladung führt an dieser Stelle vorbei
+        // (InvitationController) und bleibt offen.
+        Fortify::registerView(fn () => app(RegistrationGuard::class)->isOpen()
+            ? view('auth.register')
+            : view('auth.register-geschlossen'));
         Fortify::requestPasswordResetLinkView(fn () => view('auth.forgot-password'));
         Fortify::resetPasswordView(fn (Request $request) => view('auth.reset-password', ['request' => $request]));
         Fortify::verifyEmailView(fn () => view('auth.verify-email'));

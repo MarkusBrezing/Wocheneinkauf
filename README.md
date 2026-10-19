@@ -35,7 +35,7 @@ sind die einzige Quelle, es gibt keine zweite Fassung, die veralten könnte.
 - Kein Node im Betrieb, kein Queue-Worker, kein Cron — es braucht PHP, eine
   Datenbank und einen SMTP-Zugang. Das schließt einfache Webhosting-Tarife
   nicht aus.
-- **377 Tests**, 1.666 Zusicherungen, gegen eine echte MariaDB statt SQLite
+- **396 Tests**, 1.744 Zusicherungen, gegen eine echte MariaDB statt SQLite
 
 Die Mandantentrennung liegt auf drei Ebenen: ein Global Scope auf jedem Model,
 zusammengesetzte Fremdschlüssel `(id, family_id)` in der Datenbank, und
@@ -106,6 +106,12 @@ Kein Tracking, keine Analysewerkzeuge, keine Werbung, keine externen Inhalte,
 keine fremden Schriften — und deshalb auch kein Einwilligungsbanner. Gesetzt
 werden zwei technisch notwendige Cookies: die Sitzungskennung und ein
 CSRF-Token.
+
+Auch der Schutz der Registrierung gegen Bots kommt ohne fremden Dienst aus:
+ein unsichtbares Feld, eine Mindestzeit fürs Ausfüllen, eine Mengenbremse je
+IP-Adresse — und wer nur die eigene Familie bedient, schließt die
+Registrierung ganz (`REGISTRIERUNG_OFFEN=false`), dann geht es nur noch per
+Einladung.
 
 ## Lizenz
 

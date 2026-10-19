@@ -22,7 +22,9 @@
 
     <p class="gedaempft">
         <a href="{{ route('password.request') }}">Passwort vergessen?</a>
-        &middot;
-        <a href="{{ route('register') }}">Neues Konto anlegen</a>
+        @if (config('registrierung.offen', true))
+            &middot;
+            <a href="{{ route('register') }}">Neues Konto anlegen</a>
+        @endif
     </p>
 @endsection

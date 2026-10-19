@@ -22,7 +22,7 @@ class RegistrationTest extends TestCase
             'password' => 'ein-sicheres-passwort',
             'password_confirmation' => 'ein-sicheres-passwort',
             'family_name' => 'Familie Brezing',
-        ])->assertRedirect();
+        ] + $this->registrierungsschutz())->assertRedirect();
 
         $user = User::where('email', 'markus@example.test')->firstOrFail();
         $family = Family::where('name', 'Familie Brezing')->firstOrFail();
@@ -38,7 +38,7 @@ class RegistrationTest extends TestCase
             'email' => 'anna@example.test',
             'password' => 'ein-sicheres-passwort',
             'password_confirmation' => 'ein-sicheres-passwort',
-        ])->assertRedirect();
+        ] + $this->registrierungsschutz())->assertRedirect();
 
         $this->assertDatabaseHas('families', ['name' => 'Familie Anna']);
     }
@@ -50,7 +50,7 @@ class RegistrationTest extends TestCase
             'email' => 'bea@example.test',
             'password' => 'ein-sicheres-passwort',
             'password_confirmation' => 'ein-sicheres-passwort',
-        ]);
+        ] + $this->registrierungsschutz());
 
         $user = User::where('email', 'bea@example.test')->firstOrFail();
 
@@ -67,6 +67,6 @@ class RegistrationTest extends TestCase
             'email' => 'belegt@example.test',
             'password' => 'ein-sicheres-passwort',
             'password_confirmation' => 'ein-sicheres-passwort',
-        ])->assertSessionHasErrors('email');
+        ] + $this->registrierungsschutz())->assertSessionHasErrors('email');
     }
 }
