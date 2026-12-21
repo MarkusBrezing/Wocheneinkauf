@@ -47,6 +47,14 @@ class SicherheitsKopfzeilen
         // Daten löschen -- Clickjacking wäre hier teuer.
         $antwort->headers->set('X-Frame-Options', 'DENY');
 
+        /*
+         * Geräte-Schnittstellen: das Mikrofon nur für die Anwendung selbst
+         * (Spracheingabe der Einkaufsliste), Kamera und Standort für
+         * niemanden -- sie werden nicht gebraucht. Ein eingeschleustes oder
+         * eingebettetes fremdes Dokument kann so nicht mithören.
+         */
+        $antwort->headers->set('Permissions-Policy', 'microphone=(self), camera=(), geolocation=()');
+
         // Kein Raten des Inhaltstyps.
         $antwort->headers->set('X-Content-Type-Options', 'nosniff');
 

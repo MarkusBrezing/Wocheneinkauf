@@ -18,6 +18,35 @@ Jede Version ist ein Git-Tag (`v1.1.0`) und ein Release auf GitHub.
 
 ---
 
+## 1.3.0 · 21.12.2026
+
+### Beim Aktualisieren
+
+- Keine Migration, keine neue Einstellung.
+- `php artisan view:clear` — neue und geänderte Ansichten.
+- `docs/handbuch/` und die **Datenschutzerklärung** haben sich geändert: Sie
+  hat einen neuen Abschnitt 6 *Spracheingabe*, die folgenden Abschnitte
+  rücken eine Nummer weiter. Wer die Datenschutzerklärung anderswo verlinkt
+  oder zitiert, prüft die Nummern.
+- Neue Kopfzeile `Permissions-Policy: microphone=(self), camera=(), geolocation=()`.
+  Wer eine eigene Kopfzeile dieses Namens in der `.htaccess` setzt, gleicht
+  sie ab — sonst gilt die strengere, und der Mikrofonknopf bleibt stumm.
+
+### Neu
+
+- **Mehrere Artikel auf einmal:** Auf der Einkaufsliste nimmt das Feld
+  *Mehrere auf einmal* einen ganzen Satz — „2 Liter Milch, drei Zwiebeln und
+  ein halbes Kilo Mehl". Eine Vorschau zeigt je Artikel Menge, Warengruppe und
+  ob er schon draufsteht; eingetragen wird nur, was dort angehakt bleibt.
+  Zahlwörter, „und", Füllwörter und das Pfund werden verstanden.
+- **Spracheingabe:** Ein Mikrofonknopf auf der Listenseite und in der
+  Fußleiste der Einkaufsansicht. Die Erkennung macht der Browser (Chrome,
+  Edge, Safari; nicht Firefox) — mit Hinweis beim ersten Gebrauch, dass die
+  Aufnahme dazu an dessen Hersteller geht. Ohne den Knopf funktioniert die
+  Diktiertaste der Handytastatur im Feld *Mehrere auf einmal*.
+
+---
+
 ## 1.2.0 · 19.10.2026
 
 ### Beim Aktualisieren

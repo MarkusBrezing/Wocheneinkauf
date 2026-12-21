@@ -24,6 +24,7 @@ use App\Http\Controllers\ShoppingListArchiveController;
 use App\Http\Controllers\ShoppingListController;
 use App\Http\Controllers\ShoppingListSyncController;
 use App\Http\Controllers\ShoppingModeController;
+use App\Http\Controllers\SpokenListController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -126,6 +127,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::prefix('einkaufsliste')->name('einkaufsliste.')->group(function () {
         Route::get('/', [ShoppingListController::class, 'index'])->name('index');
         Route::post('/eintraege', [ShoppingListController::class, 'store'])->name('eintraege.store');
+
+        // Mehrere auf einmal, gesprochen oder diktiert: erst Vorschau, dann
+        // nur das Bestaetigte eintragen. Vor /eintraege/{eintrag}, damit
+        // "mehrere" nicht als Eintragskennung gelesen wird.
+        Route::post('/sprache/vorschau', [SpokenListController::class, 'preview'])->name('sprache.vorschau');
+        Route::post('/eintraege/mehrere', [SpokenListController::class, 'store'])->name('eintraege.mehrere');
         Route::put('/eintraege/{eintrag}', [ShoppingListController::class, 'update'])->name('eintraege.update');
         Route::post('/eintraege/{eintrag}/haken', [ShoppingListController::class, 'toggle'])->name('eintraege.haken');
         Route::delete('/eintraege/{eintrag}', [ShoppingListController::class, 'destroy'])->name('eintraege.destroy');

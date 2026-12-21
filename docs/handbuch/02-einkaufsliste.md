@@ -38,6 +38,36 @@ Die Menge darf leer bleiben. Erkannt werden nur **bekannte Einheiten** (g, kg, m
 
 > **Alles in einem Feld?** Wer aus Gewohnheit „2 l Milch" ins Artikelfeld tippt, bekommt weiterhin das Richtige — gelesen wird beides gleich. Auch `1-2 Zwiebeln, rote` funktioniert: Der Teil hinter dem Komma wird zur Notiz.
 
+## Mehrere auf einmal — auch per Sprache
+
+Unter der Eingabe steht **Mehrere auf einmal — auch per Sprache**. Dort schreiben oder sprechen Sie einen ganzen Satz:
+
+> 2 Liter Milch, drei Zwiebeln und ein halbes Kilo Mehl
+
+**Prüfen** zeigt, was daraus wird — eine Zeile je Artikel, mit Menge, Warengruppe und dem Hinweis **steht drauf**, wenn der Artikel schon offen auf der Liste steht. Menge und Name lassen sich dort noch ändern, ein Häkchen weg nimmt die Zeile heraus. Erst **Alle … auf die Liste** trägt ein. Steht ein Artikel schon drauf, werden die Mengen addiert, wie bei der Einzeleingabe.
+
+Was verstanden wird:
+
+| Gesagt oder getippt | wird zu |
+|---|---|
+| „Milch, Eier und Butter“ | drei Artikel — getrennt an Komma, „und“, „sowie“ |
+| „zwei Liter Milch“, „fünfhundert Gramm Hack“ | `2 l` Milch, `500 g` Hack |
+| „ein halbes Kilo Mehl“, „eineinhalb Liter Saft“ | `0,5 kg`, `1,5 l` |
+| „ein paar Äpfel“, „ein Dutzend Eier“ | `2`, `12` |
+| „ein Pfund Hack“ | `500 g` — das Pfund kennt die Liste nicht als Einheit |
+| „Wir brauchen noch Milch bitte“ | Milch — Füllwörter fallen weg |
+| „Milch Eier Butter“ (ohne Pausen) | drei Artikel — aber nur, wenn jedes Wort ein Artikel im Katalog ist |
+
+Höchstens 30 Artikel auf einmal.
+
+### Der Mikrofonknopf
+
+Neben **Auf die Liste** steht ein Knopf mit Mikrofon. Ein Druck, sprechen, fertig — der Knopf leuchtet rot, solange er zuhört, und hört nach dem Satz von selbst auf. Danach erscheint die Vorschau.
+
+- **Beim ersten Mal** fragt die Anwendung nach: Die Erkennung übernimmt der Browser, und **Chrome schickt die Aufnahme dazu an Google, Edge an Microsoft, Safari an Apple**. Die Anwendung selbst bekommt nur den erkannten Text. Danach fragt der Browser, ob die Seite das Mikrofon benutzen darf.
+- **Kein Knopf zu sehen?** Firefox kann keine Sprache erkennen, dort fehlt er. Er fehlt auch, wenn die Seite nicht über `https://` aufgerufen wird.
+- **Ohne Mikrofonknopf** geht es trotzdem: Am Handy hat die Tastatur eine eigene Diktiertaste (Mikrofon unten auf der Tastatur). Damit ins Feld *Mehrere auf einmal* sprechen und **Prüfen** drücken. Diktiert wird dann vom Hersteller der Tastatur, nicht vom Browser.
+
 ## Zusammenführen statt doppeln
 
 Steht ein Artikel bereits **offen** auf der Liste, werden die Mengen addiert statt eine zweite Zeile anzulegen. Aus „1 l Milch" plus „2 l Milch" wird „3 l Milch".

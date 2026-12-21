@@ -85,9 +85,27 @@
             <button type="submit">Einkauf beenden</button>
         </form>
 
+        {{-- Nachtragen im Laden, ohne Tastatur: Ein Eingabefeld würde hier
+             die halbe Liste verdecken, ein Knopf nicht. Erscheint nur, wo
+             der Browser Sprache erkennen kann. --}}
+        <button type="button" class="schlicht sprache-knopf" hidden
+                data-sprache-knopf data-ziel="einkaufen" data-blatt="#sprach-blatt"
+                data-ausgabe="#sprach-ausgabe" data-status="#sprach-status"
+                aria-pressed="false" aria-label="Per Sprache nachtragen" title="Per Sprache nachtragen">
+            <x-mikrofon />
+        </button>
+
         <a href="{{ route('einkaufsliste.index') }}" class="schlicht"
            aria-label="Zur vollständigen Liste">&#8942;</a>
     </footer>
+
+    <div id="sprach-blatt" class="sv-blatt" hidden role="dialog" aria-label="Per Sprache nachtragen">
+        <button type="button" class="sv-blatt-zu" data-blatt-zu aria-label="Schließen">&times;</button>
+        <p id="sprach-status" class="sprache-status" aria-live="polite"></p>
+        <div id="sprach-ausgabe"></div>
+    </div>
+
+    @include('einkaufsliste.partials.spracheingabe')
 
     {{-- Im Laden zählt, was noch fehlt: Abgehaktes verschwindet aus der
          Liste, so wie vor dem Umbau der Seitenneuaufbau es entfernt hat.

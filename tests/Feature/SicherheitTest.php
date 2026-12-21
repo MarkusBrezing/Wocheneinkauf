@@ -82,6 +82,7 @@ class SicherheitTest extends TestCase
         $antwort->assertHeader('X-Frame-Options', 'DENY');
         $antwort->assertHeader('X-Content-Type-Options', 'nosniff');
         $antwort->assertHeader('Referrer-Policy', 'same-origin');
+        $antwort->assertHeader('Permissions-Policy', 'microphone=(self), camera=(), geolocation=()');
 
         $csp = $antwort->headers->get('Content-Security-Policy');
 

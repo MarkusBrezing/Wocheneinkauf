@@ -162,6 +162,15 @@
             Angebot
         </label>
         <button type="submit" style="margin:0">Auf die Liste</button>
+        {{-- Erscheint nur, wo der Browser Sprache erkennen kann. Das
+             Gesprochene landet im Feld "Mehrere auf einmal" und geht von
+             dort in die Vorschau. --}}
+        <button type="button" class="knopf-schlicht sprache-knopf" style="margin:0" hidden
+                data-sprache-knopf data-ziel="liste" data-feld="#satz" data-oeffne="#mehrere"
+                data-ausgabe="#sprache-ausgabe" data-status="#sprache-status"
+                aria-pressed="false" aria-label="Per Sprache eintragen" title="Per Sprache eintragen">
+            <x-mikrofon />
+        </button>
     </form>
 
     {{-- Woher der Eintrag kommt: aus dem Katalog oder neu. Füllt die
@@ -178,6 +187,42 @@
             seine Warengruppe mit.
         @endif
     </p>
+
+    {{--
+        Mehrere auf einmal -- gesprochen, über die Diktiertaste der Tastatur
+        oder getippt. Erst kommt eine Vorschau, eingetragen wird nur, was
+        dort angehakt bleibt. Ohne JavaScript zeigt die Vorschau auf einer
+        eigenen Seite.
+    --}}
+    <details id="mehrere" style="margin-top:0.6rem" @if ($errors->has('satz')) open @endif>
+        <summary style="cursor:pointer;color:var(--primaer)">Mehrere auf einmal — auch per Sprache</summary>
+        <form method="POST" action="{{ route('einkaufsliste.sprache.vorschau') }}"
+              data-sprache-formular data-ziel="liste" data-ausgabe="#sprache-ausgabe" data-status="#sprache-status">
+            @csrf
+            <input type="hidden" name="ziel" value="liste">
+            <label for="satz">Ein Satz, mehrere Artikel</label>
+            <textarea id="satz" name="satz" rows="2" maxlength="2000" style="margin:0"
+                      placeholder="2 Liter Milch, drei Zwiebeln und Butter">{{ old('satz') }}</textarea>
+            @error('satz') <p class="fehler">{{ $message }}</p> @enderror
+            <div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;margin-top:0.4rem">
+                <button type="submit" style="margin:0">Prüfen</button>
+                <button type="button" class="knopf-schlicht sprache-knopf" style="margin:0" hidden
+                        data-sprache-knopf data-ziel="liste" data-feld="#satz"
+                        data-ausgabe="#sprache-ausgabe" data-status="#sprache-status" aria-pressed="false">
+                    <x-mikrofon /> Sprechen
+                </button>
+            </div>
+        </form>
+        <p id="sprache-status" class="sprache-status" aria-live="polite"></p>
+        <div id="sprache-ausgabe" hidden></div>
+        <p class="gedaempft" style="margin-top:0.3rem">
+            Trennen Sie die Artikel mit „und“ oder einer kurzen Pause. Zahlen dürfen
+            ausgeschrieben sein: „ein halbes Kilo Mehl“. Am Telefon geht das auch über das
+            Mikrofon der Tastatur.
+        </p>
+    </details>
+
+    @include('einkaufsliste.partials.spracheingabe')
 
     {{-- Die Vorschlagsliste für alle Eingabefelder dieser Seite --}}
     <x-artikel-vorschlaege :artikel="$artikelnamen" :gruppen="$gruppen" :vorhanden="$vorhanden" />

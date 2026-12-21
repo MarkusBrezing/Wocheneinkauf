@@ -10,10 +10,11 @@ use Illuminate\Http\Request;
 /**
  * Die Einkaufsansicht -- die Liste, wie man sie im Laden braucht.
  *
- * Sie kann genau zwei Dinge: abhaken und den Einkauf beenden. Alles andere
- * fehlt mit Absicht. Auf der Pflegeseite ist ein Eingabefeld selbstverständlich;
- * hier waere es der schnellste Weg, sich mit einer aufgeklappten Tastatur die
- * halbe Liste zu verdecken.
+ * Sie kann abhaken, den Einkauf beenden und -- wo der Browser Sprache
+ * erkennt -- per Mikrofonknopf nachtragen. Alles andere fehlt mit Absicht.
+ * Auf der Pflegeseite ist ein Eingabefeld selbstverständlich; hier waere es
+ * der schnellste Weg, sich mit einer aufgeklappten Tastatur die halbe Liste
+ * zu verdecken. Ein Knopf verdeckt nichts.
  *
  * Ausgelegt fuer ein Telefon im Hochformat (rund 412 x 915 Punkte): grosse
  * Trefferflaechen, Bedienung unten in Daumenreichweite, wenig zu laden.

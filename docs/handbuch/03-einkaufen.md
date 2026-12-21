@@ -19,6 +19,12 @@ Abgehakte Artikel verschwinden aus der Ansicht. Über **Erledigte anzeigen** hol
 
 Nach jedem Tippen springt die Seite an dieselbe Stelle zurück statt nach oben.
 
+## Unterwegs nachtragen
+
+In der Fußleiste steht neben **Einkauf beenden** ein Mikrofonknopf — falls der Browser Sprache erkennen kann (siehe *Die Einkaufsliste*, Abschnitt *Der Mikrofonknopf*). Fällt Ihnen im Laden noch etwas ein: Knopf drücken, „Kaffee und zwei Zitronen“ sagen. Von unten schiebt sich die Vorschau herein; **Auf die Liste** trägt ein, und Sie stehen wieder in der Einkaufsansicht.
+
+Ein Eingabefeld gibt es hier mit Absicht nicht — die Tastatur würde die halbe Liste verdecken. Ohne Empfang geht die Spracheingabe nicht.
+
 ## Ohne Empfang
 
 Die zuletzt geöffnete Liste bleibt **lesbar**, auch wenn das Netz weg ist. Zum Abhaken brauchen Sie wieder Empfang — was Sie im Funkloch antippen, kommt nicht an.

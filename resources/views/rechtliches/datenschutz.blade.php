@@ -68,15 +68,34 @@
         auf dem eigenen Gerät. Beim Abmelden werden sie gelöscht.
     </p>
 
-    <h2>6 · Empfänger und Hosting</h2>
+    <h2>6 · Spracheingabe</h2>
+    <p>
+        Artikel lassen sich auf Wunsch per Sprache auf die Einkaufsliste setzen. Die Erkennung
+        übernimmt dabei nicht diese Anwendung, sondern der Browser des Nutzers mit seiner
+        eingebauten Spracherkennung: Google Chrome und Microsoft Edge senden die Aufnahme dazu
+        an Server von Google bzw. Microsoft, Safari an Apple. Diese Übermittlung findet auch
+        außerhalb der EU statt und unterliegt den Datenschutzbestimmungen des jeweiligen
+        Browserherstellers. Diese Anwendung erhält ausschließlich den erkannten Text, keine
+        Aufnahme.
+    </p>
+    <p>
+        Das Mikrofon wird nur auf ausdrücklichen Knopfdruck eingeschaltet, nach einem Hinweis
+        beim ersten Gebrauch, und nur so lange, bis ein Satz gesprochen ist. Rechtsgrundlage ist
+        die Einwilligung durch diesen Knopfdruck (Art. 6 Abs. 1 lit. a DSGVO). Wer die Funktion
+        nicht nutzt, für den findet keine Übermittlung statt. Alternativ kann man in das Feld
+        „Mehrere auf einmal“ schreiben.
+    </p>
+
+    <h2>7 · Empfänger und Hosting</h2>
     <p>
         Die Anwendung läuft auf Servern von {{ config('rechtliches.hoster.name') }},
         {{ config('rechtliches.hoster.anschrift') }}. Mit dem Anbieter besteht ein Vertrag über
-        Auftragsverarbeitung nach Art. 28 DSGVO. Eine Weitergabe an weitere Dritte findet nicht
-        statt; Daten werden nicht in Länder außerhalb der EU übermittelt.
+        Auftragsverarbeitung nach Art. 28 DSGVO. Eine Weitergabe an weitere Dritte findet durch
+        diese Anwendung nicht statt; sie übermittelt keine Daten in Länder außerhalb der EU.
+        Zur Spracheingabe, die der Browser selbst abwickelt, siehe Abschnitt 6.
     </p>
 
-    <h2>7 · Speicherdauer</h2>
+    <h2>8 · Speicherdauer</h2>
     <p>
         Kontodaten werden gespeichert, solange das Konto besteht. Ein Konto, dessen E-Mail-Adresse
         nach der Registrierung nicht innerhalb von {{ config('registrierung.vorlaeufig_tage', 7) }} Tagen
@@ -85,7 +104,7 @@
         wiederherstellbar (Papierkorb) und werden anschließend endgültig entfernt.
     </p>
 
-    <h2>8 · Rechte der betroffenen Personen</h2>
+    <h2>9 · Rechte der betroffenen Personen</h2>
     <p>
         Es bestehen die Rechte auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17),
         Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch
@@ -94,7 +113,7 @@
         Außerdem besteht ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde.
     </p>
 
-    <h2>9 · Datensicherheit</h2>
+    <h2>10 · Datensicherheit</h2>
     <p>
         Die Übertragung erfolgt verschlüsselt (HTTPS). Passwörter werden ausschließlich als
         Hash gespeichert. Die Daten verschiedener Familien sind auf drei Ebenen getrennt:
