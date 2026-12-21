@@ -97,9 +97,13 @@ rest_command:
       Authorization: !secret wocheneinkauf_schluessel
       Accept: application/json
     content_type: application/json
-    payload: '{{ {"text": text, "kennung": kennung, "geraet": geraet} | to_json }}'
+    payload: '{{ {"text": text | string, "kennung": kennung | string, "geraet": geraet | string} | to_json }}'
     timeout: 15
 ```
+
+`| string` im Payload ist nötig: Home Assistant macht aus dem gerenderten
+`kennung` (Alexas Zeitstempel) wieder eine Zahl, und eine Zahl lehnt die App
+mit 422 ab („kennung muss Text sein“). Aufgefallen beim ersten echten Zuruf.
 
 In `secrets.yaml` steht `wocheneinkauf_schluessel: "Bearer <Schlüssel>"`.
 Solange dort der Platzhalter steht, antwortet die App mit 401. Weil
