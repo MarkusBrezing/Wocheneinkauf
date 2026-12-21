@@ -72,6 +72,19 @@ class ZurufController extends Controller
         }
         RateLimiter::hit($keySchluessel, 60);
 
+        // Home Assistant macht aus einem gerenderten Template wieder einen
+        // nativen Typ: Alexas Zeitstempel kommt als JSON-Zahl, auch mit
+        // "| string" in der Automation. Eine Zahl ist hier keine falsche
+        // Eingabe, sondern dieselbe Kennung -- also als Text übernehmen,
+        // statt den Zuruf mit 422 zu verlieren (so geschehen beim ersten
+        // echten Zuruf, 1.4.1).
+        foreach (['kennung', 'geraet'] as $feld) {
+            $wert = $request->input($feld);
+            if (is_int($wert) || (is_float($wert) && floor($wert) === $wert)) {
+                $request->merge([$feld => sprintf('%.0f', $wert)]);
+            }
+        }
+
         $daten = $request->validate([
             'text' => ['required', 'string', 'max:500'],
             'kennung' => ['nullable', 'string', 'max:40'],

@@ -92,6 +92,24 @@ class ZurufTest extends EinkaufslisteTestCase
         $this->assertNull($this->eintrag($user, 'Brot')->amount);
     }
 
+    /**
+     * Home Assistant schickt den Zeitstempel als JSON-Zahl, auch wenn die
+     * Automation "| string" sagt. Das darf den Zuruf nicht kosten (1.4.1).
+     */
+    public function test_eine_kennung_als_zahl_wird_als_text_uebernommen(): void
+    {
+        [$user, $family] = $this->familie();
+        $schluessel = $this->schluessel($user, $family);
+        $senden = fn () => $this->withHeaders(['Authorization' => 'Bearer '.$schluessel])
+            ->postJson('/api/zuruf', ['text' => 'setze kreuzkümmel auf die einkaufsliste', 'kennung' => 1797851579570, 'geraet' => 'Polk']);
+
+        $senden()->assertOk()->assertJson(['eingetragen' => ['Kreuzkümmel']]);
+        $senden()->assertOk()->assertJson(['doppelt' => true]);
+
+        $this->assertCount(1, $this->eintraege($user));
+        $this->assertSame('1797851579570', FamilyAccessKey::query()->sole()->last_kennung);
+    }
+
     public function test_ein_satz_ohne_auftrag_schreibt_nichts(): void
     {
         [$user, $family] = $this->familie();

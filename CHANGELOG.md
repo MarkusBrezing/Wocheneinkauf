@@ -18,6 +18,23 @@ Jede Version ist ein Git-Tag (`v1.1.0`) und ein Release auf GitHub.
 
 ---
 
+## 1.4.1 · 21.12.2026
+
+### Beim Aktualisieren
+
+- Nur eine Datei: `app/Http/Controllers/ZurufController.php`. Keine Migration,
+  kein Cache-Befehl nötig; OPcache braucht etwa eine Minute.
+
+### Behoben
+
+- **Zuruf per Alexa:** Home Assistant schickt die Kennung (Alexas Zeitstempel)
+  als Zahl, auch mit `| string` in der Automation. Die App hat das mit 422
+  abgelehnt, der Zuruf ging verloren. Eine Zahl wird jetzt als Text
+  übernommen. Wer den REST-Befehl aus 1.4.0 schon eingerichtet hat, muss nichts
+  ändern; die verbesserte Fassung steht in `docs/Alexa-Zuruf.md`.
+
+---
+
 ## 1.4.0 · 21.12.2026
 
 ### Beim Aktualisieren
