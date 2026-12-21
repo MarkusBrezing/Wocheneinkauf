@@ -102,7 +102,9 @@ rest_command:
 ```
 
 In `secrets.yaml` steht `wocheneinkauf_schluessel: "Bearer <Schlüssel>"`.
-Solange dort der Platzhalter steht, antwortet die App mit 401.
+Solange dort der Platzhalter steht, antwortet die App mit 401. Weil
+`rest_command` vorher nirgends benutzt wurde, braucht Home Assistant beim
+ersten Mal einen Neustart; danach genügt `rest_command.reload`.
 
 ### Automation „Einkaufsliste an Wocheneinkauf“
 
@@ -147,13 +149,15 @@ Solange dort der Platzhalter steht, antwortet die App mit 401.
   fällt nur der Zuruf aus.
 - **Verzögerung** von einigen Sekunden bis etwa einer Minute.
 - **„Nimm Milch von der Einkaufsliste“** hakt nichts ab; Löschen bleibt bei
-  Alexa (siehe Plan, offene Frage 2).
+  Alexa. Das war eine bewusste Entscheidung: Ein verhörtes „nimm …“
+  soll nichts stillschweigend abhaken.
 
 ## Abschluss-Check
 
 - [x] Alle Tests grün
 - [x] Release 1.4.0, STRATO mit Migration
-- [x] Home Assistant: Paket, Automation (ausgeschaltet bis zum Schlüssel)
+- [x] Home Assistant: Paket, Platzhalter in `secrets.yaml`, Automation
+      (ausgeschaltet bis zum Schlüssel)
 - [ ] Schlüssel auf der Familienseite anlegen, in `secrets.yaml` eintragen,
-      REST-Befehle neu laden, Automation einschalten
+      Home Assistant neu starten, Automation einschalten
 - [ ] Echter Zuruf an einem Echo

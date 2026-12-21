@@ -29,7 +29,7 @@ Wer eine Familie verlässt, verliert den Zugriff auf deren Daten. Die Daten selb
 1. Unter **Familie → Alexa über Home Assistant** einen Schlüssel anlegen. Er wird **genau einmal** angezeigt — gleich kopieren.
 2. In Home Assistant in die Datei `secrets.yaml` die Zeile eintragen, die die Seite dazu anzeigt:
    `wocheneinkauf_schluessel: "Bearer …"`
-3. In Home Assistant unter **Werkzeuge → YAML** „REST-Befehle“ neu laden und die Automation **„Einkaufsliste an Wocheneinkauf“** einschalten.
+3. Home Assistant **einmal neu starten** (später, bei einem neuen Schlüssel, genügt unter **Werkzeuge → YAML** „REST-Befehle“ neu laden) und die Automation **„Einkaufsliste an Wocheneinkauf“** einschalten.
 
 Gebraucht werden in Home Assistant außerdem ein REST-Befehl `wocheneinkauf_zuruf` und eben diese Automation; wie sie aussehen, steht in `docs/Alexa-Zuruf.md`.
 
