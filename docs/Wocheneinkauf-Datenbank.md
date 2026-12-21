@@ -1,6 +1,6 @@
 # Wocheneinkauf · Datenbankdokumentation
 
-**Stand:** 19.10.2026 · **Schema:** `wocheneinkauf` · **35 Tabellen**
+**Stand:** 21.12.2026 · **Schema:** `wocheneinkauf` · **36 Tabellen**
 
 > Struktur, Typen, Schlüssel und Indizes dieses Dokuments sind aus `information_schema` erzeugt und können deshalb nicht von der laufenden Datenbank abweichen. Die Erläuterungen sind von Hand geschrieben.
 
@@ -53,7 +53,7 @@ Zwei Zusagen der Anwendung stehen nicht im Code, sondern im Schema -- der Code k
 
 | Gruppe | Tabellen |
 |---|---|
-| **Mandant, Konten und Zugang** | `families`, `users`, `family_user`, `family_settings`, `invitations`, `login_attempts`, `activity_log` |
+| **Mandant, Konten und Zugang** | `families`, `users`, `family_user`, `family_settings`, `invitations`, `family_access_keys`, `login_attempts`, `activity_log` |
 | **Stammdaten** | `product_groups`, `product_group_rules`, `products`, `markets`, `market_sections`, `market_section_groups`, `market_product` |
 | **Einkaufsliste** | `shopping_lists`, `shopping_list_items`, `list_templates`, `list_template_items` |
 | **Rezepte** | `recipes`, `recipe_ingredients`, `tags`, `recipe_tag` |
@@ -207,6 +207,26 @@ Einladungen in eine Familie. Der Link funktioniert auch für Gäste ohne Konto -
 *Schlüssel und Indizes:* **Index** (`family_id`) · **Index** (`invited_by`) · **UNIQUE** (`token_hash`) · **Primärschlüssel** (`id`)
 
 *Fremdschlüssel:* (`family_id`) → `families`  beim Löschen: cascade · (`invited_by`) → `users`  beim Löschen: set null
+
+#### `family_access_keys`
+
+Zugangsschlüssel einer Familie für Dienste ohne Anmeldung -- Home Assistant reicht damit Alexa-Zurufe an /api/zuruf weiter. Ein Schlüssel kann nur Artikel auf die aktive Liste setzen.
+
+| Spalte | Typ | Null | Vorgabe | Erläuterung |
+|---|---|:---:|---|---|
+| `id` | `bigint(20) unsigned` | — | — |  |
+| `family_id` | `bigint(20) unsigned` | — | — |  |
+| `user_id` | `bigint(20) unsigned` | — | — | In wessen Namen eingetragen wird -- wer den Schlüssel angelegt hat. Der Fremdschlüssel zeigt im Verbund mit family_id auf family_user: Wer die Familie verlässt, nimmt seine Schlüssel mit. |
+| `name` | `varchar(60)` | — | — |  |
+| `key_hash` | `char(64)` | — | — | SHA-256 des Schlüssels. Der Klartext wurde beim Anlegen einmal angezeigt und ist danach nirgends mehr. |
+| `last_used_at` | `timestamp` | ja | `NULL` |  |
+| `last_kennung` | `varchar(40)` | ja | `NULL` | Kennung der zuletzt verarbeiteten Meldung (bei Home Assistant der Zeitstempel des Alexa-Satzes). Eine Wiederholung derselben Meldung trägt nichts ein. |
+| `revoked_at` | `timestamp` | ja | `NULL` | Widerrufene Schlüssel bleiben stehen, damit das Aktivitätsprotokoll auflösbar bleibt. |
+| `created_at` | `timestamp` | ja | `NULL` |  |
+
+*Schlüssel und Indizes:* **Index** (`family_id`, `user_id`) · **UNIQUE** (`key_hash`) · **Primärschlüssel** (`id`)
+
+*Fremdschlüssel:* (`family_id`) → `families`  beim Löschen: cascade · (`family_id`, `user_id`) → `family_user`  *(Verbund)* beim Löschen: cascade
 
 #### `login_attempts`
 
@@ -423,7 +443,7 @@ Die Einträge der Liste -- das Herzstück der Anwendung.
 | `is_offer` | `tinyint(1)` | — | `0` |  |
 | `checked_by` | `bigint(20) unsigned` | ja | `NULL` |  |
 | `checked_at` | `timestamp` | ja | `NULL` |  |
-| `source` | `enum('manual','recipe','pantry','standing','mealplan','template')` | — | `'manual'` | Woher der Eintrag kommt: von Hand, aus einem Rezept, aus dem Vorrat, aus einer Vorlage oder aus dem Wochenplan. |
+| `source` | `enum('manual','recipe','pantry','standing','mealplan','template','voice')` | — | `'manual'` | Woher der Eintrag kommt: von Hand, aus einem Rezept, aus dem Vorrat, aus einer Vorlage, aus dem Wochenplan oder per Zuruf an Alexa (`voice`). |
 | `source_ref_id` | `bigint(20) unsigned` | ja | `NULL` | Der Verweis dazu -- Rezept-ID, Vorratsposition, Inventurlauf. |
 | `sort` | `int(10) unsigned` | — | `0` |  |
 | `created_at` | `timestamp` | ja | `NULL` |  |
@@ -811,10 +831,10 @@ Welche Schemaänderungen gelaufen sind. Der Health-Check liest sie, um ein halb 
 
 | Kennzahl | Wert |
 |---|---:|
-| Tabellen | 35 |
-| Spalten | 288 |
-| Fremdschlüssel | 54 |
-| Schlüssel und Indizes | 128 |
+| Tabellen | 36 |
+| Spalten | 297 |
+| Fremdschlüssel | 56 |
+| Schlüssel und Indizes | 131 |
 | Generierte Spalten | 1 |
 
 ### 4.2 Dokument neu erzeugen

@@ -85,6 +85,18 @@
         nicht nutzt, für den findet keine Übermittlung statt. Alternativ kann man in das Feld
         „Mehrere auf einmal“ schreiben.
     </p>
+    <p>
+        <strong>Zuruf über Alexa und Home Assistant.</strong> Eine Familie kann auf ihrer Familienseite
+        einen Zugangsschlüssel anlegen, mit dem eine eigene Home-Assistant-Installation Artikel auf die
+        Einkaufsliste setzt, die an einem Amazon-Echo-Gerät gesprochen wurden („Alexa, setze Milch auf
+        die Einkaufsliste“). Die Spracherkennung übernimmt dabei Amazon nach dessen
+        Datenschutzbestimmungen; Home Assistant liest den erkannten Satz mit und schickt nur Sätze, die
+        die Einkaufsliste betreffen, an diese Anwendung. Diese Anwendung speichert den Satz nicht,
+        sondern nur die daraus entstandenen Einträge, gekennzeichnet als „per Alexa“, sowie Zeitpunkt
+        und Gerätename im Aktivitätsprotokoll der Familie. Rechtsgrundlage ist die Einwilligung durch
+        das Anlegen des Schlüssels (Art. 6 Abs. 1 lit. a DSGVO); ein Widerruf des Schlüssels beendet
+        die Übermittlung sofort.
+    </p>
 
     <h2>7 · Empfänger und Hosting</h2>
     <p>

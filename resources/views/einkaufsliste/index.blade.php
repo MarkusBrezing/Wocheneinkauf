@@ -282,6 +282,10 @@
                                 @if ($item->is_offer)
                                     <span class="angebot-marke" title="Im Angebot">Angebot</span>
                                 @endif
+                                {{-- Per Zuruf an Alexa eingetragen: ungeprüft, deshalb erkennbar. --}}
+                                @if ($item->source === 'voice')
+                                    <span class="gedaempft zusatz" title="Per Alexa über Home Assistant eingetragen">· Alexa</span>
+                                @endif
                                 @if ($item->note)
                                     <span class="gedaempft zusatz">— {{ $item->note }}</span>
                                 @endif

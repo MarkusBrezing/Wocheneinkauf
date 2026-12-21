@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccessKeyController;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FamilyController;
@@ -25,6 +26,7 @@ use App\Http\Controllers\ShoppingListController;
 use App\Http\Controllers\ShoppingListSyncController;
 use App\Http\Controllers\ShoppingModeController;
 use App\Http\Controllers\SpokenListController;
+use App\Http\Controllers\ZurufController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -104,6 +106,14 @@ Route::get('/handbuch/{kapitel}', [HandbuchController::class, 'show'])->name('ha
  */
 Route::get('/einladung/{token}', [InvitationController::class, 'show'])->name('invitation.show');
 
+/*
+ * Zuruf: Home Assistant reicht einen an Alexa gesprochenen Satz weiter
+ * ("setze milch auf die einkaufsliste"). Ohne Sitzung -- der Absender weist
+ * sich mit einem Zugangsschlüssel der Familie aus, CSRF ist für diesen Pfad
+ * in bootstrap/app.php abgeschaltet. Unter api/, damit Fehler als JSON kommen.
+ */
+Route::post('/api/zuruf', ZurufController::class)->name('zuruf');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
@@ -119,6 +129,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Einladungen (A-06, A-09)
     Route::post('/familie/einladungen', [InvitationController::class, 'store'])->name('invitations.store');
     Route::delete('/familie/einladungen/{einladung}', [InvitationController::class, 'destroy'])->name('invitations.destroy');
+
+    // Zugangsschlüssel für Home Assistant (Zuruf per Alexa)
+    Route::post('/familie/schluessel', [AccessKeyController::class, 'store'])->name('access-keys.store');
+    Route::delete('/familie/schluessel/{schluessel}', [AccessKeyController::class, 'destroy'])->name('access-keys.destroy');
 
     /*
      * Einkaufsliste (C-01 … C-17). Eintraege werden ueber ihre client_uuid

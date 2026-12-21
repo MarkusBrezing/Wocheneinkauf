@@ -18,6 +18,34 @@ Jede Version ist ein Git-Tag (`v1.1.0`) und ein Release auf GitHub.
 
 ---
 
+## 1.4.0 · 21.12.2026
+
+### Beim Aktualisieren
+
+- **Eine Migration:** `php artisan migrate --force` (bei STRATO `php -q artisan …`).
+  Sie legt die Tabelle `family_access_keys` an und erweitert
+  `shopping_list_items.source` um den Wert `voice`. Vorher die Datenbank sichern.
+- `php artisan route:cache` und `view:clear` — neue Routen und Ansichten.
+- `docs/handbuch/` und die **Datenschutzerklärung** (Abschnitt 6, neuer Absatz
+  *Zuruf über Alexa und Home Assistant*) haben sich geändert.
+- Neuer Eingang `POST /api/zuruf` **ohne Sitzung**. Er nimmt nur Anfragen mit
+  einem Zugangsschlüssel an. Wer vor der Anwendung einen Filter für `api/`
+  betreibt, lässt diesen Pfad durch.
+
+### Neu
+
+- **Einkaufsliste per Alexa:** „Alexa, setze Milch und Eier auf die
+  Einkaufsliste“ landet über Home Assistant (mit Alexa Media Player) auch auf
+  der Wocheneinkaufsliste — ohne Vorschau, gekennzeichnet mit „· Alexa“.
+  Fragen und Löschwünsche bleiben bei Alexa. Alexas klein geschriebener Text
+  bekommt die Schreibweise aus dem Artikelkatalog.
+- **Zugangsschlüssel je Familie** auf der Familienseite (Inhaber und Admin):
+  wird einmal angezeigt, gespeichert ist nur sein Hash, widerrufbar. Ein
+  Schlüssel kann nur eintragen, nicht lesen oder löschen.
+- Home-Assistant-Seite (REST-Befehl und Automation) in `docs/Alexa-Zuruf.md`.
+
+---
+
 ## 1.3.0 · 21.12.2026
 
 ### Beim Aktualisieren

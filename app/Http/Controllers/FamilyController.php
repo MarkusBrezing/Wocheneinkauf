@@ -26,6 +26,7 @@ class FamilyController extends Controller
             'family' => $family,
             'mitglieder' => $family->users()->orderBy('name')->get(),
             'einladungen' => $family->invitations()->redeemable()->latest('created_at')->get(),
+            'schluessel' => $family->accessKeys()->aktiv()->with('user')->latest('created_at')->get(),
             'darfVerwalten' => $request->user()->administers($family),
             'istOwner' => $request->user()->ownsFamily($family),
         ]);

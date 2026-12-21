@@ -24,6 +24,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // Schutzkopfzeilen auf jede Antwort -- auch auf Fehlerseiten und die
         // Rechtstexte, die ohne Anmeldung erreichbar sind.
         $middleware->append(SicherheitsKopfzeilen::class);
+
+        // Der Zuruf von Home Assistant kommt ohne Sitzung und ohne Formular;
+        // er weist sich mit einem Zugangsschlüssel aus (ZurufController).
+        $middleware->validateCsrfTokens(except: ['api/zuruf']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

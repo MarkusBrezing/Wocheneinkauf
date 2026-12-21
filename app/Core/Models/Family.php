@@ -42,6 +42,16 @@ class Family extends Model
     }
 
     /**
+     * Zugangsschlüssel für Home Assistant und Co. (Zuruf per Alexa).
+     *
+     * @return HasMany<FamilyAccessKey, $this>
+     */
+    public function accessKeys(): HasMany
+    {
+        return $this->hasMany(FamilyAccessKey::class);
+    }
+
+    /**
      * @return HasMany<Invitation, $this>
      */
     public function invitations(): HasMany

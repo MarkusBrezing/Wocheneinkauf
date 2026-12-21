@@ -7,11 +7,11 @@ Vier Ebenen, vier Leserkreise. Wer etwas sucht, fängt hier an.
 | **Werbung** | [Wocheneinkauf-Flyer.docx](Wocheneinkauf-Flyer.docx) · [als PDF](Wocheneinkauf-Flyer.pdf) | Wer die Anwendung noch nicht kennt. Eine Seite. |
 | **Bedienung** | [handbuch/](handbuch/) — 11 Kapitel | Alle, die damit einkaufen. Steht auch in der Anwendung unter `/handbuch`. |
 | **Technik** | [Wocheneinkauf-Technische-Dokumentation.md](Wocheneinkauf-Technische-Dokumentation.md) | Wer den Code weiterentwickelt. Mit UML-Diagrammen. |
-| **Datenbank** | [Wocheneinkauf-Datenbank.md](Wocheneinkauf-Datenbank.md) | Wer Abfragen schreibt oder migriert. Alle 37 Tabellen. |
+| **Datenbank** | [Wocheneinkauf-Datenbank.md](Wocheneinkauf-Datenbank.md) | Wer Abfragen schreibt oder migriert. Alle 36 Tabellen. |
 
 Für die Inbetriebnahme: [Installation.md](Installation.md) ist die anbieterneutrale Anleitung für den eigenen Server — Voraussetzungen, Apache und nginx, Dateirechte, erster Start, Fallstricke. [Betrieb-Strato.md](Betrieb-Strato.md) ist dieselbe Aufgabe für ein Webhosting-Paket ohne Serverzugriff, [Deployment-Protokoll.md](Deployment-Protokoll.md) hält fest, was wann tatsächlich getan wurde. Für den Betrieb danach: [CHANGELOG.md](../CHANGELOG.md) sagt je Version, was beim Aktualisieren zu tun ist.
 
-Dazu die **Schrittprotokolle** `Schritt-2` bis `Schritt-9` und [Spracheingabe.md](Spracheingabe.md): Was in jedem Bauabschnitt entstanden ist und warum es so entschieden wurde. Sowie [Wocheneinkauf-Seiten-und-Daten.docx](Wocheneinkauf-Seiten-und-Daten.docx) — jede Seite mit ihren Benutzeraktionen und den Tabellen dahinter.
+Dazu die **Schrittprotokolle** `Schritt-2` bis `Schritt-9`, [Spracheingabe.md](Spracheingabe.md) und [Alexa-Zuruf.md](Alexa-Zuruf.md): Was in jedem Bauabschnitt entstanden ist und warum es so entschieden wurde. Sowie [Wocheneinkauf-Seiten-und-Daten.docx](Wocheneinkauf-Seiten-und-Daten.docx) — jede Seite mit ihren Benutzeraktionen und den Tabellen dahinter.
 
 ---
 

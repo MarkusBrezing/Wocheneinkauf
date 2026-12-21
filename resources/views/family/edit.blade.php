@@ -128,5 +128,65 @@
                 </table>
             </div>
         @endif
+
+        {{--
+            Zugangsschlüssel für Home Assistant: "Alexa, setze Milch auf die
+            Einkaufsliste" landet über Home Assistant auch hier. Der Schlüssel
+            erscheint nach dem Anlegen genau einmal -- gespeichert ist nur
+            sein Hash.
+        --}}
+        <h2 id="alexa">Alexa über Home Assistant</h2>
+        <p class="gedaempft">
+            Mit einem Schlüssel kann Home Assistant Artikel auf die Einkaufsliste setzen, die an
+            einem Echo gesagt wurden. Eingetragen wird im Namen der Person, die den Schlüssel
+            anlegt. Der Schlüssel kann nur eintragen — nicht lesen, nicht löschen.
+            Einrichtung: siehe <a href="{{ route('handbuch.show', 'familie') }}">Handbuch, Kapitel Familie</a>.
+        </p>
+
+        @if (session('neuer_schluessel'))
+            <div class="hinweis" role="status">
+                <strong>Neuer Schlüssel — jetzt kopieren, er wird nicht noch einmal angezeigt:</strong>
+                <p style="margin:0.5rem 0"><code style="user-select:all;word-break:break-all">{{ session('neuer_schluessel') }}</code></p>
+                In die <code>secrets.yaml</code> von Home Assistant gehört die Zeile
+                <code style="word-break:break-all">wocheneinkauf_schluessel: "Bearer {{ session('neuer_schluessel') }}"</code>
+            </div>
+        @endif
+
+        @if ($schluessel->isNotEmpty())
+            <div class="tabellenrahmen">
+                <table>
+                    <thead>
+                        <tr><th>Name</th><th>Trägt ein als</th><th>Angelegt</th><th>Zuletzt benutzt</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($schluessel as $key)
+                            <tr>
+                                <td>{{ $key->name }}</td>
+                                <td>{{ $key->user?->name }}</td>
+                                <td>{{ $key->created_at?->timezone($family->timezone)->format('d.m.Y') }}</td>
+                                <td>{{ $key->last_used_at?->timezone($family->timezone)->format('d.m.Y H:i') ?? 'noch nie' }}</td>
+                                <td>
+                                    <form method="POST" action="{{ route('access-keys.destroy', $key->id) }}" class="inline"
+                                          onsubmit="return confirm('Schlüssel widerrufen? Home Assistant kann danach nichts mehr eintragen.')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="knopf-schlicht" style="margin:0;padding:0.2rem 0.6rem">Widerrufen</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @endif
+
+        <form method="POST" action="{{ route('access-keys.store') }}">
+            @csrf
+            <label for="schluessel-name">Name des Schlüssels</label>
+            <input id="schluessel-name" name="name" type="text" maxlength="60" required
+                   value="{{ old('name', 'Home Assistant') }}">
+            @error('name') <p class="fehler">{{ $message }}</p> @enderror
+            <button type="submit">Schlüssel anlegen</button>
+        </form>
     @endif
 @endsection

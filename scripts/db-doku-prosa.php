@@ -12,7 +12,7 @@ return [
     'gruppen' => [
         'Mandant, Konten und Zugang' => [
             'einleitung' => 'Die Familie ist der Mandant. Jede fachliche Zeile der Anwendung trägt ihre `family_id` -- ohne Ausnahme. Nutzer hängen nicht an einer Familie, sondern an beliebig vielen; welche gerade gilt, steht in `users.current_family_id`.',
-            'tabellen' => ['families', 'users', 'family_user', 'family_settings', 'invitations', 'login_attempts', 'activity_log'],
+            'tabellen' => ['families', 'users', 'family_user', 'family_settings', 'invitations', 'family_access_keys', 'login_attempts', 'activity_log'],
         ],
         'Stammdaten' => [
             'einleitung' => 'Warengruppen gliedern alles, Märkte bestimmen die Reihenfolge im Laden, und der Artikelkatalog ist die gemeinsame Klammer von Einkaufsliste, Rezept und Vorrat.',
@@ -87,6 +87,15 @@ return [
                 'token_hash' => 'Nur der Hash liegt in der Datenbank. Wer sie liest, kann damit keine Einladung einlösen.',
                 'max_uses' => 'Erlaubt eine Einladung für mehrere Personen, etwa einen Familien-Link.',
                 'revoked_at' => 'Zurückgezogene Einladungen bleiben stehen -- die Frage „wer hat wen eingeladen" muss beantwortbar bleiben.',
+            ],
+        ],
+        'family_access_keys' => [
+            'zweck' => 'Zugangsschlüssel einer Familie für Dienste ohne Anmeldung -- Home Assistant reicht damit Alexa-Zurufe an /api/zuruf weiter. Ein Schlüssel kann nur Artikel auf die aktive Liste setzen.',
+            'spalten' => [
+                'user_id' => 'In wessen Namen eingetragen wird -- wer den Schlüssel angelegt hat. Der Fremdschlüssel zeigt im Verbund mit family_id auf family_user: Wer die Familie verlässt, nimmt seine Schlüssel mit.',
+                'key_hash' => 'SHA-256 des Schlüssels. Der Klartext wurde beim Anlegen einmal angezeigt und ist danach nirgends mehr.',
+                'last_kennung' => 'Kennung der zuletzt verarbeiteten Meldung (bei Home Assistant der Zeitstempel des Alexa-Satzes). Eine Wiederholung derselben Meldung trägt nichts ein.',
+                'revoked_at' => 'Widerrufene Schlüssel bleiben stehen, damit das Aktivitätsprotokoll auflösbar bleibt.',
             ],
         ],
         'login_attempts' => [
@@ -179,7 +188,7 @@ return [
                 'raw_name' => 'Der Name, wie er auf der Liste steht.',
                 'amount' => 'Zahlenwert für das Zusammenrechnen.',
                 'amount_raw' => 'Die Eingabe im Original („1-2"). Sie bleibt erhalten, weil sich nicht jede Mengenangabe in eine Zahl pressen lässt.',
-                'source' => 'Woher der Eintrag kommt: von Hand, aus einem Rezept, aus dem Vorrat, aus einer Vorlage oder aus dem Wochenplan.',
+                'source' => 'Woher der Eintrag kommt: von Hand, aus einem Rezept, aus dem Vorrat, aus einer Vorlage, aus dem Wochenplan oder per Zuruf an Alexa (`voice`).',
                 'source_ref_id' => 'Der Verweis dazu -- Rezept-ID, Vorratsposition, Inventurlauf.',
                 'deleted_at' => 'Weiches Löschen, damit der Abgleich Löschungen überhaupt mitbekommt. Eine verschwundene Zeile wäre für das andere Gerät nicht von „noch nie gesehen" zu unterscheiden.',
             ],

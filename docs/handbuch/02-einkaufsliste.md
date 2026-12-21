@@ -68,6 +68,18 @@ Neben **Auf die Liste** steht ein Knopf mit Mikrofon. Ein Druck, sprechen, ferti
 - **Kein Knopf zu sehen?** Firefox kann keine Sprache erkennen, dort fehlt er. Er fehlt auch, wenn die Seite nicht über `https://` aufgerufen wird.
 - **Ohne Mikrofonknopf** geht es trotzdem: Am Handy hat die Tastatur eine eigene Diktiertaste (Mikrofon unten auf der Tastatur). Damit ins Feld *Mehrere auf einmal* sprechen und **Prüfen** drücken. Diktiert wird dann vom Hersteller der Tastatur, nicht vom Browser.
 
+### Per Alexa
+
+Ist in der Familie Home Assistant eingerichtet (siehe *Familie, Konto und Daten*), kommt auch an, was Sie einem Echo sagen:
+
+- „Alexa, setze Milch und Eier auf die Einkaufsliste“
+- „Alexa, füge zwei Liter Apfelsaft zur Einkaufsliste hinzu“
+- „Alexa, Brot auf die Einkaufsliste“
+
+Es gibt **keine Vorschau** — die Artikel stehen nach einigen Sekunden direkt auf der Liste, mit dem Vermerk **· Alexa**. Hat Alexa sich verhört, korrigieren oder löschen Sie den Eintrag wie jeden anderen. Gleiche Artikel werden addiert. Fragen („Was steht auf der Einkaufsliste?“) und Löschwünsche („Lösche Milch von der Einkaufsliste“) bleiben bei Alexa.
+
+Alexa schreibt die Artikel außerdem auf **Amazons eigene Einkaufsliste**. Die lässt sich in der Alexa-App gelegentlich leeren; mit dem Wocheneinkauf hat sie nichts zu tun.
+
 ## Zusammenführen statt doppeln
 
 Steht ein Artikel bereits **offen** auf der Liste, werden die Mengen addiert statt eine zweite Zeile anzulegen. Aus „1 l Milch" plus „2 l Milch" wird „3 l Milch".
