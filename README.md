@@ -29,6 +29,11 @@ Das **Anwenderhandbuch** liegt in [`docs/handbuch/`](docs/handbuch/) und wird
 von der Anwendung selbst unter `/handbuch` ausgeliefert — die Markdown-Dateien
 sind die einzige Quelle, es gibt keine zweite Fassung, die veralten könnte.
 
+**Einkaufsliste per Alexa:** Wie Home Assistant Alexa-Sätze auswertet und an
+Wocheneinkauf weiterreicht, steht im Artikel
+[Alexa-Sprachbefehle in Home Assistant auswerten](https://home-smart-home.info/de/home-assistant/alexa-sprachbefehle-home-assistant).
+Die technische Seite beschreibt [`docs/Alexa-Zuruf.md`](docs/Alexa-Zuruf.md).
+
 ## Technisch
 
 - **Laravel 13**, PHP **8.3+**, MariaDB
